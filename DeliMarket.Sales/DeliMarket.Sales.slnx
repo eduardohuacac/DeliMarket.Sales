@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="../src/DeliMarket.Sales.Application.Interface/DeliMarket.Sales.Application.Interface.csproj" />
+    <Project Path="../src/DeliMarket.Sales.Application.UseCases/DeliMarket.Sales.Application.UseCases.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="../src/DeliMarket.Sales.Domain/DeliMarket.Sales.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infraestructure/">
+    <Project Path="../src/DeliMarket.Sales.Infraestructure/DeliMarket.Sales.Infraestructure.csproj" />
+    <Project Path="../src/DeliMarket.Sales.Persistence/DeliMarket.Sales.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="../src/DeliMarket.Sales.Services.gRPC/DeliMarket.Sales.Services.gRPC.csproj" />
+  </Folder>
+  <Project Path="DeliMarket.Sales.Tests/DeliMarket.Sales.Tests.csproj" Id="2660c395-b909-4a79-96b9-37c85d86e2a3" />
+</Solution>

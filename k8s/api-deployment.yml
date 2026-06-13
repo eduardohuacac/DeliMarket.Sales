@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: delimarket-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: delimarket-api
+  template:
+    metadata:
+      labels:
+        app: delimarket-api
+    spec:
+      containers:
+      - name: delimarket-api
+        image: delimarket-api:dev
+        imagePullPolicy: IfNotPresent
+        resources:
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+        ports:
+        - containerPort: 5220
+        envFrom:
+          - configMapRef:
+              name: delimarket-config
+          - secretRef:
+              name: delimarket-secrets

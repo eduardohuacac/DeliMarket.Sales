@@ -1,0 +1,88 @@
+﻿syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "Delimarket.Sales.Services.gRPC.Protos";
+
+service Supplier { 
+     rpc CreateSupplier (CreateSupplierRequest) returns (CreateSupplierResponse);
+     rpc UpdateSupplier (UpdateSupplierRequest) returns (UpdateSupplierResponse);
+     rpc DeleteSupplier (DeleteSupplierRequest) returns (DeleteSupplierResponse);
+     rpc GetSupplier (GetSupplierRequest) returns (GetSupplierResponse);
+     rpc GetAllSupplier(GetAllSupplierRequest) returns (GetAllSupplierResponse);
+}
+
+message CreateSupplierRequest {
+     int32 Id = 1;
+     string Name = 2;
+     string DocumentNumber = 3;
+     string Phone = 4;
+     string Email = 5;
+     string Address = 6;
+}
+
+message CreateSupplierResponse{
+	SupplierServerResponse ServerResponse  = 1;
+	SupplierResponse Data = 2;
+}
+
+message UpdateSupplierRequest{
+     int32 Id = 1;
+     string Name = 2;
+     string DocumentNumber = 3;
+     string Phone = 4;
+     string Email = 5;
+     string Address = 6;
+}
+
+message UpdateSupplierResponse{     
+     SupplierServerResponse ServerResponse = 1;
+     SupplierResponse Data = 2;
+}
+
+message DeleteSupplierRequest{
+    int32 Id = 1;
+}
+
+message DeleteSupplierResponse{
+    SupplierServerResponse ServerResponse = 1;
+}
+
+message GetSupplierRequest{
+    int32 Id = 1;
+}
+
+message GetSupplierResponse{
+    SupplierServerResponse ServerResponse = 1;
+    SupplierResponse Data = 2;
+}
+
+message GetAllSupplierRequest{
+}
+
+message GetAllSupplierResponse{     
+    SupplierServerResponse ServerResponse = 1;
+    repeated SupplierResponse Data = 2;
+}
+
+enum SupplierDocumentType
+{
+    RUC = 0;
+    DNI = 1;
+    PASSPORT = 2;
+}
+
+message SupplierServerResponse {
+	bool IsSuccess = 1;
+    string Message = 2;
+    string Errors = 3;
+}
+
+message SupplierResponse{
+     int32 Id = 1;
+     string Name = 2;
+     string DocumentNumber = 3;
+     string Phone = 4;
+     string Email = 5;
+     string Address = 6;
+}

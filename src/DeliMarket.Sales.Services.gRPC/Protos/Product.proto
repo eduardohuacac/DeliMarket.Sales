@@ -1,0 +1,109 @@
+﻿syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "Delimarket.Sales.Services.gRPC.Protos";
+
+service Product { 
+     rpc CreateProduct (CreateProductRequest) returns (CreateProductResponse);
+     rpc UpdateProduct (UpdateProductRequest) returns (UpdateProductResponse);
+     rpc DeleteProduct (DeleteProductRequest) returns (DeleteProductResponse);
+     rpc GetProduct (GetProductRequest) returns (GetProductResponse);
+     rpc GetAllProduct(GetAllProductRequest) returns (GetAllProductResponse);
+}
+
+message CreateProductRequest {
+     int32 Id = 1;
+     string ProductName = 2;
+     string Description = 3;
+     double Price = 4;
+     int32 Stock = 5;
+     ProductType productType = 6;
+     ProductStatus status = 7;
+}
+
+message CreateProductResponse{
+	ServerResponse ServerResponse  = 1;
+	ProductResponse Data = 2;
+}
+
+message UpdateProductRequest{
+     int32 Id = 1;
+     string ProductName = 2;
+     string Description = 3;
+     double Price = 4;
+     int32 Stock = 5;
+     ProductType productType = 6;
+     ProductStatus status = 7;
+}
+
+message UpdateProductResponse{     
+     ServerResponse ServerResponse = 1;
+     ProductResponse Data = 2;
+}
+
+message DeleteProductRequest{
+    int32 Id = 1;
+}
+
+message DeleteProductResponse{
+    ServerResponse ServerResponse = 1;
+}
+
+message GetProductRequest{
+    int32 Id = 1;
+}
+
+message GetProductResponse{
+    ServerResponse ServerResponse = 1;
+    ProductResponse Data = 2;
+}
+
+message GetAllProductRequest{
+}
+
+message GetAllProductResponse{     
+    ServerResponse ServerResponse = 1;
+    repeated ProductResponse Data = 2;
+}
+
+enum ProductType
+    {
+    FRUIT = 0;
+    VEGETABLE = 1;
+    MEAT = 2;
+    DAIRY = 3;
+    BAKERY = 4;
+    SNACK = 5;
+    BEVERAGE = 6;
+    CANNEDFOOD = 7;
+    GRAINS = 8;
+    CLEANING = 9;
+    PERSONALCARE = 10;
+    PETS = 11;
+    OTHER = 12;
+}
+
+enum ProductStatus
+{
+    ACTIVE = 0;
+    INACTIVE = 1;
+    OUTOFSTOCK = 2;
+    DISCONTINUED = 3;
+}
+
+message ServerResponse {
+	bool IsSuccess = 1;
+    string Message = 2;
+    string Errors = 3;
+}
+
+message ProductResponse{
+     int32 Id = 1;
+     string ProductName = 2;
+     string Description = 3;
+     double Price = 4;
+     int32 Stock = 5;
+     ProductType productType = 6;
+     ProductStatus status = 7;
+}

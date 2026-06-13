@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: delimarket-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "DeliMarket123!"
+      MSSQL_PID: "Express"
+    ports:
+      - 14339:1433
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+  sales-api:
+    image: delimarket-sales:dev
+    build:
+      context: .
+      dockerfile: src/DeliMarket.Sales.Services.gRPC/Dockerfile
+    container_name: delimarket-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      ConnectionStrings__SalesConnection: "Server=sqlserver,1433; Database=DeliMarket; User Id=sa; Password=DeliMarket123!; TrustServerCertificate=true;"
+      RabbitMQ__Host: "host.docker.internal"
+    ports:
+      - 5220:5220
+    depends_on:
+      - sqlserver
+
+volumes:
+  sqlserver_data:

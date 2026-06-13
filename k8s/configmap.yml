@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: delimarket-config
+data:
+  ASPNETCORE_ENVIRONMENT: "Development"
+  RabbitMQ__Host: "host.docker.internal"

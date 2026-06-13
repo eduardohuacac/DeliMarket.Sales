@@ -1,0 +1,83 @@
+﻿syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "Delimarket.Sales.Services.gRPC.Protos";
+
+service Sale { 
+     rpc CreateSale (CreateSaleRequest) returns (CreateSaleResponse);
+     rpc UpdateSale (UpdateSaleRequest) returns (UpdateSaleResponse);
+     rpc CancelSale (CancelSaleRequest) returns (CancelSaleResponse);
+     rpc GetSale (GetSaleRequest) returns (GetSaleResponse);
+     rpc GetAllSale(GetAllSaleRequest) returns (GetAllSaleResponse);
+}
+
+message CreateSaleRequest {
+     int32 Id = 1;
+     double MontoTotal = 2;
+     SaleType TipoVenta = 3;
+     google.protobuf.Timestamp FechaVenta = 4;
+}
+
+message CreateSaleResponse{
+	SaleServerResponse ServerResponse  = 1;
+	SaleResponse Data = 2;
+}
+
+message UpdateSaleRequest{
+     int32 Id = 1;
+     int32 ClienteId = 2;
+     double MontoTotal = 3;
+     SaleType TipoVenta = 4;
+     google.protobuf.Timestamp FechaVenta = 5;
+}
+
+message UpdateSaleResponse{     
+     SaleServerResponse ServerResponse = 1;
+     SaleResponse Data = 2;
+}
+
+message CancelSaleRequest{
+    int32 Id = 1;
+}
+
+message CancelSaleResponse{
+    SaleServerResponse ServerResponse = 1;
+}
+
+message GetSaleRequest{
+    int32 Id = 1;
+}
+
+message GetSaleResponse{
+    SaleServerResponse ServerResponse = 1;
+    SaleResponse Data = 2;
+}
+
+message GetAllSaleRequest{
+}
+
+message GetAllSaleResponse{     
+    SaleServerResponse ServerResponse = 1;
+    repeated SaleResponse Data = 2;
+}
+
+enum SaleType
+{
+    COUNT = 0;
+    CREDIT = 1;
+    ONLINE = 2;
+}
+
+message SaleServerResponse {
+	bool IsSuccess = 1;
+    string Message = 2;
+    string Errors = 3;
+}
+
+message SaleResponse{
+     int32 Id = 1;
+     double MontoTotal = 2;
+     SaleType TipoVenta = 3;
+     google.protobuf.Timestamp FechaVenta = 4;
+}
