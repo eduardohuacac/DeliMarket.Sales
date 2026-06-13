@@ -1,0 +1,58 @@
+﻿name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencias
+        run: dotnet restore
+
+      - name: Build proyecto
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Ejecutar pruebas
+        run: dotnet test --configuration Release --no-build --verbosity normal
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Build imagen Docker
+        run: docker build -t delimarket-api:${{ github.sha }} -f ./src/DeliMarket.Sales.Services.gRPC/Dockerfile .
+
+      - name: Tag imagen como latest
+        run: docker tag delimarket-api:${{ github.sha }} delimarket-api:latest
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: docker-build
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Deploy manifiestos K8s (simulado)
+        run: |
+          echo "Aplicando manifiestos de Kubernetes..."
+          echo "kubectl apply -f k8s/"
+          echo "Deploy completado"
