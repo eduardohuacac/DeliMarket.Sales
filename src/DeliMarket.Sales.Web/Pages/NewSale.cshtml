@@ -1,0 +1,115 @@
+﻿@page
+@model DeliMarket.Sales.Web.Pages.NewSaleModel
+@{
+    ViewData["Title"] = "Nueva venta";
+}
+
+<h2 class="mb-4">🛍️ Nueva venta</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<div class="row">
+    <!-- Catálogo -->
+    <div class="col-md-7">
+        <div class="card mb-4">
+            <div class="card-header fw-bold">Productos disponibles</div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th style="width:160px">Agregar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in Model.Products)
+                        {
+                            <tr>
+                                <td>@product.ProductName</td>
+                                <td>S/ @product.Price.ToString("0.00")</td>
+                                <td>@product.Stock</td>
+                                <td>
+                                    <form method="post" asp-page-handler="AddToCart">
+                                        <input type="hidden" name="productId" value="@product.Id" />
+                                        <div class="input-group input-group-sm">
+                                            <input type="number" name="quantity" value="1" min="1"
+                                                   max="@product.Stock" class="form-control" style="width:55px" />
+                                            <button type="submit" class="btn btn-success">Agregar</button>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carrito -->
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header fw-bold">🛒 Carrito</div>
+            <div class="card-body p-0">
+                @if (!Model.Cart.Any())
+                {
+                    <p class="text-muted p-3 mb-0">No hay productos agregados.</p>
+                }
+                else
+                {
+                    <table class="table mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cant.</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Cart)
+                            {
+                                <tr>
+                                    <td>@item.ProductName</td>
+                                    <td>@item.Quantity</td>
+                                    <td>S/ @item.Subtotal.ToString("0.00")</td>
+                                    <td>
+                                        <form method="post" asp-page-handler="RemoveFromCart">
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">✕</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    <div class="p-3 border-top">
+                        <h5 class="text-end mb-3">
+                            Total: <strong>S/ @Model.Total.ToString("0.00")</strong>
+                        </h5>
+
+                        <!-- Pago en efectivo -->
+                        <form method="post" asp-page-handler="Cash" class="mb-2">
+                            <button type="submit" class="btn btn-success w-100 py-2">
+                                💵 Pagar en efectivo
+                            </button>
+                        </form>
+
+                        <!-- Pago con Niubiz -->
+                        <form method="post" asp-page-handler="Niubiz">
+                            <button type="submit" class="btn btn-primary w-100 py-2">
+                                💳 Pagar con tarjeta (Niubiz)
+                            </button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

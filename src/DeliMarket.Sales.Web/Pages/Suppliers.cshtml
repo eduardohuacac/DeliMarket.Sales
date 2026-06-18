@@ -1,0 +1,115 @@
+﻿@page
+@model DeliMarket.Sales.Web.Pages.SuppliersModel
+@{
+    ViewData["Title"] = "Proveedores";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>🚚 Proveedores</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#supplierModal" onclick="newSupplier()">
+        + Nuevo proveedor
+    </button>
+</div>
+
+<table class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Documento</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Dirección</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var supplier in Model.Suppliers)
+        {
+            <tr>
+                <td>@supplier.Name</td>
+                <td>@supplier.DocumentNumber</td>
+                <td>@supplier.Phone</td>
+                <td>@supplier.Email</td>
+                <td>@supplier.Address</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary"
+                            onclick='editSupplier(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(supplier)))'>
+                        Editar
+                    </button>
+                    <form method="post" asp-page-handler="Delete" style="display:inline"
+                          onsubmit="return confirm('¿Eliminar este proveedor?');">
+                        <input type="hidden" name="id" value="@supplier.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Modal Crear/Editar -->
+<div class="modal fade" id="supplierModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Save">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Nuevo proveedor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" asp-for="SupplierForm.Id" id="form_Id" />
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input asp-for="SupplierForm.Name" id="form_Name" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Documento</label>
+                        <input asp-for="SupplierForm.DocumentNumber" id="form_DocumentNumber" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        <input asp-for="SupplierForm.Phone" id="form_Phone" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input asp-for="SupplierForm.Email" id="form_Email" type="email" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Dirección</label>
+                        <input asp-for="SupplierForm.Address" id="form_Address" class="form-control" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function newSupplier() {
+            document.getElementById('modalTitle').innerText = 'Nuevo proveedor';
+            document.getElementById('form_Id').value = 0;
+            document.getElementById('form_Name').value = '';
+            document.getElementById('form_DocumentNumber').value = '';
+            document.getElementById('form_Phone').value = '';
+            document.getElementById('form_Email').value = '';
+            document.getElementById('form_Address').value = '';
+        }
+
+        function editSupplier(supplier) {
+            document.getElementById('modalTitle').innerText = 'Editar proveedor';
+            document.getElementById('form_Id').value = supplier.Id;
+            document.getElementById('form_Name').value = supplier.Name;
+            document.getElementById('form_DocumentNumber').value = supplier.DocumentNumber;
+            document.getElementById('form_Phone').value = supplier.Phone;
+            document.getElementById('form_Email').value = supplier.Email;
+            document.getElementById('form_Address').value = supplier.Address;
+
+            var modal = new bootstrap.Modal(document.getElementById('supplierModal'));
+            modal.show();
+        }
+    </script>
+}

@@ -1,0 +1,107 @@
+﻿@page
+@model DeliMarket.Sales.Web.Pages.ProductsModel
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📦 Productos</h2>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal" onclick="newProduct()">
+        + Nuevo producto
+    </button>
+</div>
+
+<table class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var product in Model.Products)
+        {
+            <tr>
+                <td>@product.ProductName</td>
+                <td>@product.Description</td>
+                <td>S/ @product.Price.ToString("0.00")</td>
+                <td>@product.Stock</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary"
+                            onclick='editProduct(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(product)))'>
+                        Editar
+                    </button>
+                    <form method="post" asp-page-handler="Delete" style="display:inline"
+                          onsubmit="return confirm('¿Eliminar este producto?');">
+                        <input type="hidden" name="id" value="@product.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- Modal Crear/Editar -->
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form method="post" asp-page-handler="Save">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Nuevo producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" asp-for="ProductForm.Id" id="form_Id" />
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input asp-for="ProductForm.ProductName" id="form_ProductName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        <input asp-for="ProductForm.Description" id="form_Description" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Precio</label>
+                        <input asp-for="ProductForm.Price" id="form_Price" type="number" step="0.01" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Stock</label>
+                        <input asp-for="ProductForm.Stock" id="form_Stock" type="number" class="form-control" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function newProduct() {
+            document.getElementById('modalTitle').innerText = 'Nuevo producto';
+            document.getElementById('form_Id').value = 0;
+            document.getElementById('form_ProductName').value = '';
+            document.getElementById('form_Description').value = '';
+            document.getElementById('form_Price').value = '';
+            document.getElementById('form_Stock').value = '';
+        }
+
+        function editProduct(product) {
+            document.getElementById('modalTitle').innerText = 'Editar producto';
+            document.getElementById('form_Id').value = product.Id;
+            document.getElementById('form_ProductName').value = product.ProductName;
+            document.getElementById('form_Description').value = product.Description;
+            document.getElementById('form_Price').value = product.Price;
+            document.getElementById('form_Stock').value = product.Stock;
+
+            var modal = new bootstrap.Modal(document.getElementById('productModal'));
+            modal.show();
+        }
+    </script>
+}

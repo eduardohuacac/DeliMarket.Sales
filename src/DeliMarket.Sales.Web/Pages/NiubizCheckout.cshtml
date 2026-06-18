@@ -1,0 +1,63 @@
+﻿@page
+@model DeliMarket.Sales.Web.Pages.NiubizCheckoutModel
+@{
+    ViewData["Title"] = "Pago con tarjeta";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pago con tarjeta - DeliMarket</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h4 class="text-center mb-3">💳 Pago con tarjeta - Niubiz</h4>
+                        <p class="text-center text-muted">
+                            Total a pagar: <strong>S/ @Model.Amount.ToString("0.00")</strong>
+                        </p>
+
+                        <div class="alert alert-info">
+                            <strong>Tarjetas de prueba (Sandbox):</strong><br />
+                            VISA: <code>4551708161768059</code><br />
+                            Vencimiento: <code>03/2028</code> — CVV: <code>111</code>
+                        </div>
+
+                        <div id="niubiz-container"></div>
+
+                        <div class="text-center mt-3">
+                            <a href="/NewSale" class="btn btn-outline-secondary btn-sm">← Volver al carrito</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Debug temporal - quitar después -->
+    <div class="alert alert-warning mt-3">
+        <small>
+            SessionKey: <code>@Model.SessionKey</code><br />
+            MerchantId: <code>@Model.MerchantId</code><br />
+            Amount: <code>@Model.Amount</code><br />
+            Script: <code>@Model.CheckoutScriptUrl</code>
+        </small>
+    </div>
+
+    <script src="@Model.CheckoutScriptUrl"
+            data-sessiontoken="@Model.SessionKey"
+            data-channel="web"
+            data-merchantid="@Model.MerchantId"
+            data-purchasenumber="@(new Random().Next(100000, 999999))"
+            data-amount="@Model.Amount.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+            data-currency="PEN"
+            data-language="es"
+            data-callbackurl="https://localhost:7284/NiubizConfirmation">
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+﻿@page
+@model DeliMarket.Sales.Web.Pages.NiubizConfirmationModel
+@{
+    ViewData["Title"] = "Confirmación de pago";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 text-center">
+        @if (Model.IsSuccess)
+        {
+            <div class="alert alert-success p-4">
+                <h3>✅ ¡Pago exitoso!</h3>
+                <p>@Model.Message</p>
+                <a href="/Sales" class="btn btn-primary mt-2">Ver ventas</a>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-danger p-4">
+                <h3>❌ Error en el pago</h3>
+                <p>@Model.Message</p>
+                <a href="/NewSale" class="btn btn-secondary mt-2">Volver</a>
+            </div>
+        }
+    </div>
+</div>

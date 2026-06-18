@@ -13,5 +13,6 @@
   <Folder Name="/Presentation/">
     <Project Path="../src/DeliMarket.Sales.Services.gRPC/DeliMarket.Sales.Services.gRPC.csproj" />
   </Folder>
+  <Project Path="../src/DeliMarket.Sales.Web/DeliMarket.Sales.Web.csproj" Id="9d4abe52-4b5e-4040-904d-a4299bd334e7" />
   <Project Path="DeliMarket.Sales.Tests/DeliMarket.Sales.Tests.csproj" Id="2660c395-b909-4a79-96b9-37c85d86e2a3" />
 </Solution>

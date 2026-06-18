@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - DeliMarket Sales</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <style>
+            body {
+                display: flex;
+                min-height: 100vh;
+                margin: 0;
+            }
+
+            .sidebar {
+                width: 220px;
+                background-color: #212529;
+                color: white;
+                padding: 1rem;
+                flex-shrink: 0;
+            }
+
+                .sidebar a {
+                    display: block;
+                    color: #ccc;
+                    padding: 10px 14px;
+                    border-radius: 6px;
+                    text-decoration: none;
+                    margin-bottom: 4px;
+                }
+
+                    .sidebar a:hover, .sidebar a.active {
+                        background-color: #495057;
+                        color: white;
+                    }
+
+            .main-content {
+                flex: 1;
+                padding: 2rem;
+                background-color: #f8f9fa;
+            }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h4 class="mb-4">🛒 DeliMarket</h4>
+        <a href="/Products">📦 Productos</a>
+        <a href="/Suppliers">🚚 Proveedores</a>
+        <a href="/Sales">💰 Ventas</a>
+        <a href="/NewSale">🛍️ Nueva venta</a>
+        <hr style="border-color: #495057;" />
+        <a href="/Logout">🚪 Cerrar sesión</a>
+    </div>
+
+    <div class="main-content">
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

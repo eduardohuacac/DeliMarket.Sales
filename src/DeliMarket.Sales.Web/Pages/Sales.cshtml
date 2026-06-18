@@ -1,0 +1,37 @@
+﻿@page
+@model DeliMarket.Sales.Web.Pages.SalesModel
+@{
+    ViewData["Title"] = "Ventas";
+}
+
+<h2 class="mb-4">💰 Historial de ventas</h2>
+
+<table class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Fecha</th>
+            <th>Tipo de venta</th>
+            <th>Monto total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sale in Model.Sales.OrderByDescending(s => s.FechaVenta))
+        {
+            <tr>
+                <td>@sale.Id</td>
+                <td>@sale.FechaVenta.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <span class="badge bg-secondary">@SalesModel.GetTipoVentaTexto(sale.TipoVenta)</span>
+                </td>
+                <td>S/ @sale.MontoTotal.ToString("0.00")</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr class="table-light fw-bold">
+            <td colspan="3" class="text-end">Total general:</td>
+            <td>S/ @Model.Sales.Sum(s => s.MontoTotal).ToString("0.00")</td>
+        </tr>
+    </tfoot>
+</table>

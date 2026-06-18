@@ -32,10 +32,10 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 // ✅ ListenAnyIP para que funcione dentro de Docker
 builder.WebHost.ConfigureKestrel(options =>
 {
-    options.ListenAnyIP(5220, lo =>
+    options.ListenAnyIP(5221, lo =>
         lo.Protocols = HttpProtocols.Http1AndHttp2);
 
-    options.ListenAnyIP(5221, lo =>
+    options.ListenAnyIP(5222, lo =>
         lo.Protocols = HttpProtocols.Http2);
 });
 
